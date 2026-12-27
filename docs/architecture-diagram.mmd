@@ -1,0 +1,10 @@
+flowchart TB
+  HOST["Linux hosts"] --> EXP["Node Exporter"]
+  EXP --> PROM["Prometheus"]
+  PROM --> RULES["Alert rules"]
+  RULES --> ALERT["Alertmanager"]
+  PROM --> GRAF["Grafana dashboards"]
+  HOST --> LOG["System and application logs"]
+  LOG --> STORE["Central log platform · optional"]
+  GRAF --> OPS["Operations team"]
+  ALERT --> OPS
